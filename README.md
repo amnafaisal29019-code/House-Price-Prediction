@@ -140,17 +140,31 @@ House-Price-Prediction/
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Load Housing Dataset]
+    A([Start]) --> B[/Load House Price Dataset/]
     B --> C[Explore Dataset]
-    C --> D[Data Preprocessing]
-    D --> E[Feature Selection]
-    E --> F[Split Training and Testing Data]
-    F --> G[Train Machine Learning Models]
-    G --> H[Predict House Prices]
-    H --> I[Evaluate Models]
-    I --> J[Display Results and Graphs]
-    J --> K([End])
+    C --> D{Are Missing Values Present?}
+    D -->|Yes| E[Handle Missing Values]
+    D -->|No| F[Continue Processing]
+    E --> F
+    F --> G[Data Preprocessing]
+    G --> H[Feature Selection]
+    H --> I[Split Training and Testing Data]
+    I --> J[Train Machine Learning Models]
+    J --> K[/Predict House Prices/]
+    K --> L[Evaluate Model Performance]
+    L --> M{Is Model Performance Satisfactory?}
+    M -->|No| J
+    M -->|Yes| N[/Display Prediction Results and Graphs/]
+    N --> O([End])
 ```
+
+### Flowchart Symbols Explanation
+
+- **Oval:** Start and End.
+- **Parallelogram:** Input and Output.
+- **Rectangle:** Processing steps.
+- **Diamond:** Decision making.
+- **Arrows:** Direction of workflow.
 
 ## 13. Model Explanation
 
